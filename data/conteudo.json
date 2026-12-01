@@ -44,6 +44,29 @@
       }
     }
   },
+  "depoimentos_tours": [
+    {
+      "id": "bruna",
+      "tours": [
+        "montmartre"
+      ],
+      "nome": "Bruna",
+      "uf": "SP",
+      "texto": "Obrigada, mais uma vez, pelo tour hoje, Mel. Você foi demais, paciente, muito querida e nos deu uma visão muito mais profunda e especial de Montmartre, esse bairro que gostamos tanto de Paris. Obrigada pelo carinho com a Melina e com a nossa família. Que você seja sempre muito abençoada nos seus tours, dá pra perceber que você coloca muito amor e paixão no que faz e isso faz muita diferença. O humano. O olhar cuidadoso."
+    },
+    {
+      "id": "simone",
+      "nome": "Simone",
+      "uf": "SP",
+      "texto": "Oi Mel, bom dia! Muito obrigada pelo carinho. Amei muito conhecer você, nossos tours foram a melhor parte de Paris, foi leve, dinâmico e muito alegre…. Você nos ajudou com tudo que precisávamos."
+    },
+    {
+      "id": "sara",
+      "nome": "Sara",
+      "uf": "RJ",
+      "texto": "Passando pra dizer que o passeio superou nossas expectativas e foi muito gostoso! Nem sentimos o tempo passar. Mais tarde acabamos passando na ponte Neuf de novo tentando ir no bateux mouche e o Theo falando sobre a estátua de Henrique IV me encheu de alegria, percebendo como foi rico e proveitoso pra ele! Tenho certeza que quando ele estudar na escola sobre a França lembrará desse passeio e de você! Até a próxima Mel!"
+    }
+  ],
   "tours_incluido": [
     "Guia brasileira exclusiva para o seu grupo",
     "Logística a pé pensada para o seu ritmo",

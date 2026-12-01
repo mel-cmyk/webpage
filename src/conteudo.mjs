@@ -22,6 +22,11 @@ for (const [id, a] of Object.entries(CONTEUDO.tripadvisor.avaliacoes)) {
   texto(a.autor, `tripadvisor.${id}.autor`);
   texto(a.info, `tripadvisor.${id}.info`);
 }
+CONTEUDO.depoimentos_tours.forEach((d, i) => {
+  texto(d.nome, `depoimentos_tours[${i}].nome`);
+  texto(d.texto, `depoimentos_tours[${i}].texto`);
+  texto(d.uf, `depoimentos_tours[${i}].uf`);
+});
 CONTEUDO.tours_incluido.forEach((s, i) => texto(s, `tours_incluido[${i}]`));
 faq(CONTEUDO.tours_faq, 'tours_faq');
 for (const [id, s] of Object.entries(CONTEUDO.home.servicos)) {

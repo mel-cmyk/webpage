@@ -64,6 +64,24 @@ export const avaliacoesTours = (tourId = '') => {
     <div class="grid-3 quotes">${lista.map(tripCard).join('')}</div>
     <p class="center"><a href="${TRIP_URL}" target="_blank" rel="noopener" data-cta="tripadvisor">Ver todas as avaliações no Tripadvisor</a></p>
   </div>
+</section>
+${depoimentosTours()}`;
+};
+
+// Depoimentos de tours recebidos direto pela Mel (data/conteudo.json), fora do Tripadvisor: texto literal, sem selo de nota.
+const depoimentoTourCard = (d) =>
+  `<figure><blockquote>“${esc(d.texto)}”</blockquote><figcaption><strong>${esc(d.nome)}</strong>, ${esc(d.uf)}</figcaption></figure>`;
+
+export const depoimentosTours = () => {
+  const lista = CONTEUDO.depoimentos_tours;
+  if (!lista.length) return '';
+  return `
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow center">Depoimentos</p>
+    <h2 class="center">O que dizem as famílias depois do tour</h2>
+    <div class="grid-3 quotes">${lista.map(depoimentoTourCard).join('')}</div>
+  </div>
 </section>`;
 };
 
