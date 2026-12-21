@@ -1,7 +1,7 @@
 // Página inicial. Preços, números e contatos vêm de data/ofertas.json.
 import { url, esc, img, SITE_URL } from '../helpers.mjs';
-import { RESPOSTA, precoServico, faqHtml, faqLd, ctaFinal } from './comum.mjs';
-import { provaRapida, depoimentos, imprensaFaixa } from './blocos.mjs';
+import { RESPOSTA, precoServico, faqHtml, faqLd, ctaFinal, ORG_ID, MEL_ID } from './comum.mjs';
+import { provaRapida, depoimentos, imprensaFaixa, TRIP_URL } from './blocos.mjs';
 import { CONTEUDO, faqHome } from '../conteudo.mjs';
 
 // ---------------------------------------------------------------- HOME
@@ -125,25 +125,49 @@ ${ctaFinal(data, 'Vamos desenhar a sua viagem?', 'Conte em dois minutos como é 
   const org = {
     '@context': 'https://schema.org',
     '@type': 'TravelAgency',
+    '@id': ORG_ID,
     name: 'Mel Rolan Travel Designer',
+    alternateName: 'Mel Rolan',
     url: SITE_URL,
-    description: 'Tours privativos em português, roteiros sob medida, consultoria e guias digitais para brasileiros em Paris.',
+    description: 'Tours privativos em português, roteiros sob medida, consultoria e guias digitais para brasileiros que viajam a Paris e à França.',
     email: m.email,
     telephone: m.whatsapp_site.replace(/\s/g, ''),
-    areaServed: { '@type': 'City', name: 'Paris' },
-    founder: { '@type': 'Person', name: 'Mel Rolan', alumniOf: { '@type': 'CollegeOrUniversity', name: 'École du Louvre' } },
+    address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
+    areaServed: [
+      { '@type': 'City', name: 'Paris' },
+      { '@type': 'Country', name: 'França' },
+    ],
+    foundingDate: m.ano_fundacao,
+    founder: { '@type': 'Person', '@id': MEL_ID, name: 'Mel Rolan' },
     logo: `${SITE_URL}/apple-touch-icon.png`,
     image: `${SITE_URL}/img/og/home.jpg`,
     knowsLanguage: ['pt-BR', 'fr'],
-    sameAs: [m.instagram],
+    knowsAbout: ['Paris', 'Viagem à França', 'Paris com crianças', 'Tours a pé em Paris', 'Roteiros de viagem'],
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'SIRET', value: m.siret_franca },
+      { '@type': 'PropertyValue', propertyID: 'CNPJ', value: m.cnpj_brasil },
+    ],
+    sameAs: [m.instagram, m.tiktok, TRIP_URL].filter(Boolean),
   };
   return {
     path: '/',
-    title: 'Mel Rolan | Tours, roteiros e consultoria em Paris',
+    title: 'Mel Rolan | Guia brasileira em Paris, tours e consultoria',
     description:
       'Tours privativos em português, roteiros sob medida, consultoria e guias digitais para brasileiros em Paris, com curadoria de uma especialista.',
     body,
     og: 'og/home.jpg',
-    jsonld: [org, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mel Rolan Travel Designer', url: SITE_URL, inLanguage: 'pt-BR' }, faqLd(faq)],
+    jsonld: [
+      org,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#site`,
+        name: 'Mel Rolan Travel Designer',
+        url: SITE_URL,
+        inLanguage: 'pt-BR',
+        publisher: { '@id': ORG_ID },
+      },
+      faqLd(faq),
+    ],
   };
 }
