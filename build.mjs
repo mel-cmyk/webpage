@@ -116,11 +116,12 @@ for (const [from, to] of Object.entries(redirecionamentos)) {
 fs.writeFileSync(path.join(OUT, '_redirects'), netlify.join('\n') + '\n');
 
 // sitemap.xml
-const today = new Date().toISOString().slice(0, 10);
+// Sem <lastmod>: a data do build mudava em todas as páginas a cada publicação, e o Google passa a ignorar
+// lastmod que não reflete mudança real de conteúdo.
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...all, ...lpsPaginas]
-    .map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod></url>`)
+    .map((p) => `  <url><loc>${SITE_URL}${p.path}</loc></url>`)
     .join('\n')}\n</urlset>\n`
 );
 
@@ -132,8 +133,9 @@ fs.writeFileSync(
     : `User-agent: *\nAllow: /\nDisallow: /bonus/\nDisallow: /referencia-milhas/\nDisallow: /tiktok/\nDisallow: /checklist/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
 );
 
-// llms.txt
+// llms.txt (resumo do site para assistentes de IA; o Google não usa, outras IAs podem usar)
 const m = data.marca;
+const TRIP_URL_LLMS = JSON.parse(fs.readFileSync('data/conteudo.json', 'utf8')).tripadvisor.url;
 fs.writeFileSync(
   path.join(OUT, 'llms.txt'),
   `# Mel Rolan Travel Designer\n\n> Tours privativos em português em Paris, roteiros sob medida, consultoria de viagem e guias digitais para brasileiros. Mel Rolan é brasileira, vive em Paris há mais de ${m.anos_na_franca.replace('+', '')} anos e já atendeu mais de ${m.familias_atendidas.replace('+', '')} famílias em todos os serviços. Nota ${m.nota_satisfacao} de 10 em ${m.pesquisas_satisfacao} pesquisas de satisfação (${m.periodo_pesquisas}).\n\n## Páginas\n${[
@@ -141,8 +143,10 @@ fs.writeFileSync(
     ...lpsPaginas,
   ]
     .filter((p) => p.path !== '/404/')
-    .map((p) => `- [${p.title.split(' | ')[0]}](${SITE_URL}${p.path})`)
-    .join('\n')}\n\n## Contato\n- WhatsApp: ${m.whatsapp_site}\n- E-mail: ${m.email}\n`
+    .map((p) => `- [${p.title.split(' | ')[0]}](${SITE_URL}${p.path})${p.description ? `: ${p.description}` : ''}`)
+    .join(
+      '\n'
+    )}\n\n## Fatos\n- Empresa: Mel Rolan Travel Designer, fundada em ${m.ano_fundacao}, com sede em Paris (SIRET ${m.siret_franca}) e CNPJ ${m.cnpj_brasil} no Brasil.\n- Fundadora: Mel Rolan, brasileira, bacharel em Turismo, vive na França há mais de ${m.anos_na_franca.replace('+', '')} anos. Atende em português.\n- Público: viajantes brasileiros, em especial famílias com crianças, casais e mulheres que viajam sozinhas.\n- Tours: privativos, a pé, em português, de 3 h a 8 h, com preço por grupo em euros (valores atualizados em cada página de tour).\n- Avaliações: Tripadvisor (${TRIP_URL_LLMS}).\n\n## Contato\n- WhatsApp: ${m.whatsapp_site}\n- E-mail: ${m.email}\n- Instagram: ${m.instagram}\n`
 );
 
 console.log(`OK: ${all.length} páginas geradas em ${OUT}/ (+ ${lpsPaginas.length} páginas de guias)`);
