@@ -1,9 +1,12 @@
 // Lista de tours e página de cada tour. Preços, números e contatos vêm de data/ofertas.json.
 import { url, esc, eur, wa, menorPreco, img, SITE_URL } from '../helpers.mjs';
-import { RESPOSTA, servico, precoServico, CARD_SIZES, heroSplit, tourItem, attr, breadcrumbLd, faqHtml, faqLd, ctaFinal } from './comum.mjs';
+import { RESPOSTA, servico, precoServico, CARD_SIZES, heroSplit, tourItem, attr, breadcrumbLd, orgRef, faqHtml, faqLd, ctaFinal } from './comum.mjs';
 import { seloTour, TRIP_URL, avaliacoesTours, imprensaCitacao, incluidoTours, blocoSozinha, perfisTour, faqTours } from './blocos.mjs';
 
 // ---------------------------------------------------------------- TOURS
+// Nome do tour como as pessoas buscam ("Tour Montmartre em Paris"), usado no título, no h1 e nos dados estruturados.
+const nomeBusca = (t) => `${/^tour /i.test(t.nome) ? t.nome : 'Tour ' + t.nome}${/paris/i.test(t.nome) ? ' em português' : ' em Paris'}`;
+
 export function toursHub(data) {
   const s = servico(data, 'tours');
   const body = `
@@ -92,7 +95,7 @@ ${ctaFinal(data, 'Quer ajuda para escolher o tour?', 'Conte quem viaja e quando,
 `;
   return {
     path: '/tours-em-paris/',
-    title: 'Tours privativos em Paris em português | Mel Rolan',
+    title: 'Tours em Paris em português com guia brasileira | Mel Rolan',
     description: `Tours privativos a pé em Paris, em português, com guia brasileira. Roteiros ao ar livre, a partir de ${eur(Math.min(...data.tours.map(menorPreco)))} por grupo.`,
     body,
     og: 'og/tours.jpg',
@@ -116,7 +119,7 @@ export function tourPage(data, t) {
 ${heroSplit(
   `
     <p class="eyebrow">Tour privativo em Paris · ${esc(t.duracao)}</p>
-    <h1>${esc(t.nome)}</h1>
+    <h1>${esc(nomeBusca(t))}</h1>
     ${t.subtitulo ? `<p class="subtitulo">${esc(t.subtitulo)}</p>` : ''}
     ${t.ideal_para ? `<p class="lead"><strong>Ideal para:</strong> ${esc(t.ideal_para)}</p>` : ''}
     ${t.descricao ? `<p>${esc(t.descricao)}</p>` : ''}
@@ -184,16 +187,19 @@ ${avaliacoesTours(t.id)}
   const trip = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
-    name: t.nome,
+    name: nomeBusca(t),
+    url: `${SITE_URL}/tours-em-paris/${t.id}/`,
+    image: `${SITE_URL}/img/og/tour-${t.id}.jpg`,
+    inLanguage: 'pt-BR',
     description: t.ideal_para || t.descricao || `Tour privativo em Paris: ${t.roteiro.join(', ')}.`,
     touristType: 'Viajantes brasileiros',
     itinerary: { '@type': 'ItemList', itemListElement: t.roteiro.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r })) },
-    offers: t.precos.map((p) => ({ '@type': 'Offer', name: p.grupo, price: p.valor, priceCurrency: 'EUR' })),
-    provider: { '@type': 'TravelAgency', name: 'Mel Rolan Travel Designer', url: SITE_URL },
+    offers: t.precos.map((p) => ({ '@type': 'Offer', name: p.grupo, price: p.valor, priceCurrency: 'EUR', url: `${SITE_URL}/tours-em-paris/${t.id}/` })),
+    provider: orgRef,
   };
   return {
     path: `/tours-em-paris/${t.id}/`,
-    title: `${/^tour /i.test(t.nome) ? t.nome : 'Tour ' + t.nome}${/paris/i.test(t.nome) ? ' em português' : ' em Paris'} | Mel Rolan`,
+    title: `${nomeBusca(t)} | Mel Rolan`,
     description: `${t.nome}: tour privativo de ${t.duracao} em Paris, em português, com guia brasileira. A partir de ${eur(menorPreco(t))} por grupo.`,
     body,
     og: `og/tour-${t.id}.jpg`,

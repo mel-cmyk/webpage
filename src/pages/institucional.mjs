@@ -1,6 +1,6 @@
 // Sobre a Mel, Na mídia e Parcerias. Preços, números e contatos vêm de data/ofertas.json.
 import { url, esc, img, SITE_URL } from '../helpers.mjs';
-import { breadcrumbLd, ctaFinal } from './comum.mjs';
+import { breadcrumbLd, ctaFinal, orgRef, MEL_ID } from './comum.mjs';
 import { provaRapida, depoimentos, dataBR, logoImg, veiculoTxt } from './blocos.mjs';
 
 // ---------------------------------------------------------------- SOBRE
@@ -47,16 +47,17 @@ ${ctaFinal(data, 'Vamos desenhar a sua viagem?', 'Conte como é a sua viagem e r
       {
         '@context': 'https://schema.org',
         '@type': 'Person',
+        '@id': MEL_ID,
         name: 'Mel Rolan',
         jobTitle: 'Travel designer e guia em Paris',
         description: 'Brasileira que vive em Paris, bacharel em Turismo e ex-aluna da École du Louvre (2025/2026), especialista em viajantes brasileiros.',
         url: `${SITE_URL}/sobre/`,
         image: `${SITE_URL}/img/og/sobre.jpg`,
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'École du Louvre' },
-        worksFor: { '@type': 'TravelAgency', name: 'Mel Rolan Travel Designer', url: SITE_URL },
+        worksFor: orgRef,
         homeLocation: { '@type': 'City', name: 'Paris' },
         knowsLanguage: ['pt-BR', 'fr'],
-        sameAs: [m.instagram],
+        sameAs: [m.instagram, m.tiktok].filter(Boolean),
       },
     ],
   };
