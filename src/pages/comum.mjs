@@ -32,6 +32,11 @@ export const guiaItem = (g) => itemGA(g);
 
 export const attr = (o) => esc(JSON.stringify(o));
 
+// Identificadores fixos das entidades (Organização e Mel), para o Google e as IAs ligarem todas as páginas à mesma empresa e à mesma pessoa.
+export const ORG_ID = `${SITE_URL}/#organizacao`;
+export const MEL_ID = `${SITE_URL}/sobre/#mel`;
+export const orgRef = { '@type': 'TravelAgency', '@id': ORG_ID, name: 'Mel Rolan Travel Designer', url: SITE_URL };
+
 export const breadcrumbLd = (itens) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -49,7 +54,7 @@ export const servicoLd = (s, descricao) => ({
     { '@type': 'City', name: 'Paris' },
   ],
   availableLanguage: 'pt-BR',
-  provider: { '@type': 'TravelAgency', name: 'Mel Rolan Travel Designer', url: SITE_URL },
+  provider: orgRef,
   offers: {
     '@type': 'Offer',
     priceCurrency: s.moeda,
